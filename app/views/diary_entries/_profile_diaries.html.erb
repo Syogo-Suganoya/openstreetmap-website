@@ -17,7 +17,7 @@
             <div class="card-text d-flex justify-content-between align-items-center mt-auto">
               <small class="text-body-secondary d-flex gap-1 align-items-center">
                 <i class="bi bi-chat fs-5 my-n1" aria-hidden="true"></i>
-                <%= link_to t(".comments", :count => entry.comments.size), diary_entry_path(user, entry, :anchor => "comments"), :class => "text-body-secondary" %>
+                <%= link_to t(".comments", :count => entry.visible_comments.size), diary_entry_path(user, entry, :anchor => "comments"), :class => "text-body-secondary" %>
               </small>
               <small class="text-body-secondary d-flex gap-1 align-items-center">
                 <i class="bi bi-calendar fs-5 my-n1" aria-hidden="true"></i>

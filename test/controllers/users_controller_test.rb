@@ -405,6 +405,19 @@ class UsersControllerTest < ActionDispatch::IntegrationTest
     end
   end
 
+  def test_show_profile_diaries_with_hidden_comments
+    user = create(:user)
+    entry = create(:diary_entry, :user => user)
+    create(:diary_comment, :diary_entry => entry)
+    create(:diary_comment, :diary_entry => entry, :visible => false)
+    create(:diary_comment, :diary_entry => entry, :user => create(:user, :suspended))
+
+    get user_path(user)
+    assert_response :success
+
+    assert_select ".profile-diary-card a[href='#{diary_entry_path(user, entry, :anchor => 'comments')}']", "1 comment"
+  end
+
   def test_show_profile_diaries_empty
     user = create(:user)
     get user_path(user)
